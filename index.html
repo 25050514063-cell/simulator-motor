@@ -8,7 +8,7 @@
 :root[data-theme=dark]{--bg:#121518;--card:#1d2226;--ink:#eceef0;--mut:#a3adb5;--ok:#14321e;--bad:#3d1b19;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1400px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+main{max-width:none;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
 h1{margin:0;font-size:28px;line-height:1.15}h2{margin:0 0 8px;font-size:17px}p{margin:4px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:inherit;cursor:pointer;border:1px solid #8a949c66;background:var(--card);color:var(--ink);border-radius:8px;padding:8px 13px}
@@ -21,7 +21,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .side{display:grid;gap:12px}
 .card{background:var(--card);border-radius:12px;padding:12px}
 .scroll{overflow-x:auto;background:#d5dadd;border-radius:12px}
-#board{display:block;width:100%;min-width:1050px;height:auto;user-select:none}
+#board{display:block;width:100%;min-width:1700px;height:auto;user-select:none}
 #door{background:linear-gradient(#cfd4d8,#b9c0c5);border:6px solid #7d878e;border-radius:10px;padding:12px;color:#171b1f;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;text-align:center;font-size:12px;font-weight:600}
 .lamp{width:44px;height:44px;border-radius:50%;margin:0 auto 4px;border:5px solid #6b747b}
 #door button{width:56px;height:56px;border-radius:50%;border:5px solid #6b747b;margin:0 auto 4px;display:block;padding:0;color:#fff;font-weight:700;font-size:12px;touch-action:none}
@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="bar" id="colors"><span>Warna kabel</span></div>
 <div class="bar"><button id="tidy">Rapikan jalur kabel</button><button id="undo">Urungkan kabel</button><button id="clear">Lepas semua kabel</button><button id="empty">Kosongkan panel</button><button id="check" aria-pressed="true">Periksa rangkaian</button></div>
 <div id="msg" aria-live="polite"></div>
-<div class="scroll"><svg id="board" viewBox="0 0 1400 1460" aria-label="Panel rakit"></svg></div>
+<div class="scroll"><svg id="board" viewBox="0 0 2000 1910" aria-label="Panel rakit"></svg></div>
 <div class="card"><h2>Arti nomor terminal</h2>
 <p><b>Tombol (4 sekrup):</b> 11–12 kontak NC (tersambung, putus saat ditekan). 13–14 kontak NO (putus, tersambung saat ditekan). Emergency stop juga punya NC 11–12 dan NO 13–14, dan terkunci sampai diklik lagi.</p>
 <p><b>Kontaktor:</b> 1-3-5 masuk daya, 2-4-6 keluar daya. A1–A2 koil. 13–14 dan 43–44 kontak bantu NO. 21–22 dan 31–32 kontak bantu NC.</p>
@@ -254,10 +254,10 @@ D.w=D.w.filter(w=>w.slice(0,2).every(t=>{const[id,n]=t.split('.'),c=D.comps.find
 const anyOn=()=>D.comps.some(c=>BRK.includes(c.type)&&S.c[c.id].on);
 function draw(){
  pos={};let g=DEFS;
- g+=R(8,8,1384,300,12,'#eef0f8',K0)+T(90,30,'PINTU PANEL',13,'#15191c','font-weight="700"')+R(8,316,1384,850,12,'#f6f6fb',K0)+T(110,336,'DALAM PANEL',13,'#15191c','font-weight="700"');
+ g+=R(8,8,1984,300,12,'#eef0f8',K0)+T(90,30,'PINTU PANEL',13,'#15191c','font-weight="700"')+R(8,316,1984,1300,12,'#f6f6fb',K0)+T(110,336,'DALAM PANEL',13,'#15191c','font-weight="700"');
  
- g+=R(8,1178,1384,274,12,'#eef0f8',K0)+T(90,1198,'AREA MOTOR',13,'#15191c','font-weight="700"');
- if(!D.comps.length)g+=T(700,700,'Panel kosong. Pilih komponen di atas.',22,'#555');
+ g+=R(8,1628,1984,274,12,'#eef0f8',K0)+T(90,1648,'AREA MOTOR',13,'#15191c','font-weight="700"');
+ if(!D.comps.length)g+=T(1000,900,'Panel kosong. Pilih komponen di atas.',22,'#555');
  let lab='';
  D.comps.forEach(c=>{const d=DEF[c.type],v=S.c[c.id];v.lit=!N.dead&&volt(N,c.id+'.X1',c.id+'.X2')===220;v.id=c.id;if(c.type==='VM')v.val=volt(N,c.id+'.V1',c.id+'.V2');if(c.type==='AM')v.val=amps(c,D.comps,D.w,S,N);if(c.type.startsWith('MOTOR'))v.m=motor(c.id,N);
   g+=`<g class="mv" data-comp="${c.id}" transform="translate(${c.x},${c.y})">${d.d(v)}</g>`;
@@ -282,11 +282,11 @@ function moveWire(d,x,y){const w=d.wire,a=pos[w[0]],b=pos[w[1]],k=w[3];
  if(!d.moved){if(Math.hypot(x-d.x,y-d.y)<6)return;d.moved=true;
   if(d.seg===0){const s=k[0]>=a[1]?26:-26;k.unshift(a[1]+s,a[0]);d.seg=2}
   else if(d.seg===k.length+1){const s=k[k.length-1]>=b[1]?26:-26;k.push(b[0],b[1]+s)}}
- const j=d.seg-1;k[j]=Math.round(j%2?Math.max(10,Math.min(1390,x)):Math.max(14,Math.min(1452,y)));draw()}
+ const j=d.seg-1;k[j]=Math.round(j%2?Math.max(10,Math.min(1990,x)):Math.max(14,Math.min(1902,y)));draw()}
 function run(){N=solve(D.comps,D.w,S);draw()}
 function say(t){S.warn='';$('msg').textContent=t}
 function changed(){save();$('res').hidden=true;probe=null;run()}
-const ZONE={door:[30,50,1370,306],in:[30,362,1370,1160],motor:[30,1214,1370,1446]};
+const ZONE={door:[30,50,1970,306],in:[30,362,1970,1610],motor:[30,1664,1970,1896]};
 function add(type){
  if(type==='SRC'&&D.comps.some(c=>c.type==='SRC'))return say('Sumber cukup satu.');
  const d=DEF[type];let i=1;while(D.comps.some(c=>c.id===d.p+i))i++;
@@ -314,15 +314,15 @@ svg.addEventListener('pointerdown',e=>{
  const g=t.closest('[data-comp]');if(!g){if(wsel){wsel=null;draw()}return}const c=D.comps.find(x=>x.id===g.dataset.comp),v=S.c[c.id];
  if(tool==='del'){if(anyOn())return say('Matikan MCCB dan semua MCB dulu.');remove(c.id);say(`${c.id} dan kabelnya dihapus.`);return changed()}
  S.warn='';
- if(t.closest('[data-btn]')){if(c.type==='LOCK'||c.type==='EMG')v.press=!v.press;else{v.press=true;held=v}return run()}
+ if(t.closest('[data-btn]')){const[x,y]=pt(e);drag={c,v,dx:x-c.x,dy:y-c.y,x,y,moved:false,btn:true};svg.setPointerCapture(e.pointerId);if(c.type!=='LOCK'&&c.type!=='EMG'){v.press=true;held=v}return run()}
  const tr=t.closest('[data-trip]');if(tr){v.trip=tr.dataset.trip==='1';return run()}
  const lv=t.closest('[data-lv]');if(lv){v.level=Math.max(0,Math.min(100,v.level+ +lv.dataset.lv));return run()}
  const s=t.closest('[data-set]');if(s){v.set=Math.min(15,Math.max(1,v.set+ +s.dataset.set));return run()}
  const[x,y]=pt(e);drag={c,v,dx:x-c.x,dy:y-c.y,x,y,moved:false};svg.style.touchAction='none';svg.setPointerCapture(e.pointerId)
 });
-svg.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);if(drag.wire)return moveWire(drag,x,y);if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<6)return;drag.moved=true;const d=DEF[drag.c.type];
- drag.c.x=Math.max(10,Math.min(1390-d.w,x-drag.dx));drag.c.y=Math.max(20,Math.min(1446-d.h,y-drag.dy));draw()});
-function up(){if(held){held.press=false;held=null;run()}if(drag&&drag.wire){drag=null;save();draw()}else if(drag){const{c,v,moved}=drag;drag=null;if(!moved&&BRK.includes(c.type))v.on=!v.on;if(moved)save();run()}}
+svg.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);if(drag.wire)return moveWire(drag,x,y);if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<6)return;drag.moved=true;if(drag.btn&&held){held.press=false;held=null;run()}const d=DEF[drag.c.type];
+ drag.c.x=Math.max(10,Math.min(1990-d.w,x-drag.dx));drag.c.y=Math.max(20,Math.min(1896-d.h,y-drag.dy));draw()});
+function up(){if(held){held.press=false;held=null;run()}if(drag&&drag.wire){drag=null;save();draw()}else if(drag){const{c,v,moved,btn}=drag;drag=null;if(btn&&!moved&&(c.type==='LOCK'||c.type==='EMG'))v.press=!v.press;if(!moved&&BRK.includes(c.type))v.on=!v.on;if(moved)save();run()}}
 addEventListener('pointerup',up);
 svg.addEventListener('touchstart',e=>{if(e.target.closest('[data-w],[data-comp],[data-id]'))e.preventDefault()},{passive:false});
 let last=0;function spin(t){const dt=Math.min(.1,(t-last)/1000);last=t;svg.querySelectorAll('[data-rotor]').forEach(g=>{const m=g.dataset.mode;if(!m)return;const id=g.dataset.rotor;ANG[id]=((ANG[id]||0)+(m==='delta'?520:240)*dt*+g.dataset.dir)%360;g.setAttribute('transform',`rotate(${ANG[id]} 293 ${g.dataset.cy})`)});requestAnimationFrame(spin)}requestAnimationFrame(spin);addEventListener('pointercancel',up);
